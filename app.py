@@ -53,6 +53,7 @@ THE RESUME MUST INCLUDE:
 
 Ensure the entire output is in clean, professional Markdown. Do not include any text before or after the resume itself.
 [/INST]
+"""  # <-- THIS WAS THE FIX! Added the closing triple quotes.
 
         
         # Use a list of messages for chat_completion, as in your example
@@ -74,7 +75,7 @@ Ensure the entire output is in clean, professional Markdown. Do not include any 
         st.error(f"An error occurred while calling the Hugging Face API: {e}", icon="🚨")
         if "authorization" in str(e).lower():
             st.error("This may be due to an invalid API token. Please check your token.")
-        elif "503" in str(e) or "loading" in str(e).lower():
+        elif "503" in str(e) or "loading" in str(e).LOWER():
             st.error(f"The model '{MODEL_ID}' is currently loading on Hugging Face. Please try again in a few minutes.")
         return None
 
